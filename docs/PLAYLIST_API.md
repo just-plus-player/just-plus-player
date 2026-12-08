@@ -378,12 +378,12 @@ nothing falls through to the next — never to "track 0".
 | 4 | The item's `audio_label`, in the item's languages in order (in any language if it has none) | The item's `subtitle_label`, the same way | `label` |
 | 5 | The item's ordinal in its first language — only if the count matches, when sent | The same | `language_ordinal` |
 | 6 | Steps 2, 4, 5 with the playlist's keys | Off / index, label, ordinal with the playlist's keys | as above |
-| 7 | The dub remembered for this title (needs `imdb_id` or `tmdb_id`; not for a live stream). If the file lacks it, its language is kept for step 8 | — | `remembered` |
+| 7 | The dub remembered for this title (needs `imdb_id` or `tmdb_id`; not for a live stream). If the file lacks it, its language is kept for step 8 | The viewer's last subtitle choice for this title (the same title key; not for a live stream): off; a track by its label, else the full subtitles of its language; or a language the viewer took from the online subtitle search — a full track of it if the file has one, else the player searches for it | `remembered` |
 | 8 | The first language of the item's, else the playlist's `audio_languages` the file has; within it the viewer's habitual dub, else the track already playing if it is in that language, else the first non-commentary track | The first language of the item's, else the playlist's `subtitle_languages` the file has; full subtitles before forced or SDH | `languages` |
 | 9 | What the player's selector took (the playlist's `audio_languages` if sent, else the player's audio language setting), refined by the habit within that language. The selector reads only language tags, so on an item's first open a track with no tag whose name (`Українська`, `rus`) or studio (one voicing in a single language) gives away a language ranked higher on that same list is played instead - the first such track in the media's order | The same with subtitle languages; a subtitle the file merely flags as default is never turned on by itself. A track forced only by its name loses to a full one of its language, as a flagged one does. With the player's "Forced subtitles only" on: the forced track in the language of the audio, only if that language is on the list, else none | `player` |
 
-So caller keys outrank both memories for the audio track; only the viewer's pick in this launch
-outranks the caller. Subtitles have no per-title memory.
+So caller keys outrank the memories of both track types (a caller's `*_languages` does not: it is step 8); only the viewer's pick in this launch
+outranks the caller. A subtitle choice is remembered only from the viewer's own picks, never from what the player or a caller chose.
 
 **When a key is ignored.**
 
@@ -624,7 +624,7 @@ together.
 | `selected` | a caller's `selected` external subtitle |
 | `label` | a caller's `*_label` |
 | `language_ordinal` | a caller's ordinal |
-| `remembered` | the dub remembered for this title (audio) — also when only its language decided and the track within it came from the habit or was the first of that language |
+| `remembered` | the dub remembered for this title (audio) — also when only its language decided and the track within it came from the habit or was the first of that language; for subtitles, the viewer's last choice for this title, off included |
 | `languages` | a caller's `*_languages` decided the language (for subtitles, also `[]` = off); the dub within it may come from the viewer's habit |
 | `player` | the player's own choice: its language settings (or the playlist's `audio_languages`) read from the tags and, for an untagged audio track, from its name or studio; the habit within a language the caller did not name; the file's defaults |
 | `null` | nothing was chosen for this item: a refused request, its tracks not loaded yet, or no playable track of that type |

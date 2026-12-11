@@ -53,7 +53,7 @@ exactly like a room that doesn't exist.
 - Audio track and subtitles are your own choice and are not shared.
 - If someone's video is still loading, the room waits for them for a short while, then carries on.
 - A bar at the top of the screen shows the room code and how many people are watching.
-- When the person who created the room moves on to the next episode, everyone follows. If you open
+- When the room's host (whoever created the room) moves on to the next episode, everyone follows. If you open
   a different video yourself, you leave the room.
 - If your connection drops, the video keeps playing and the app reconnects in the background.
 
@@ -73,6 +73,7 @@ To leave, open **More** → **Watch together** → **Leave the room**.
 
 - Rooms are not encrypted. The code (and the password, if set) is what lets someone in, so share
   it only with the people you want in the room.
-- If the person who created the room leaves, the others keep watching, but new people may not be
-  able to join. Create a new room then.
+- If the room's host leaves, someone else in the room takes over, and new people can still join
+  with the code. The room no longer shows in the public list, though.
 - People watching in the Lampa web player with its Watch together plugin can be in the same room.
+  Speed is not shared with them: they keep their own.

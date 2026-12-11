@@ -93,6 +93,7 @@ Installed this way, the app checks for updates itself, shows what changed and in
 **Watch together**
 
  * Play, pause and seek in step with someone else, by room, code or invite link, using [LAMPA](https://github.com/lampa-app/LAMPA)'s `lparty` protocol; on a TV the invite is a QR code
+ * How to create, join and leave a room: [Watch together](docs/WATCH_TOGETHER.md)
 
 **Android TV**
 

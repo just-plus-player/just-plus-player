@@ -586,7 +586,7 @@ and — when `result_callback` is given — the same extras to the callback on e
 | `duration_sec` | `int` | That item's duration, seconds; **`0` = not known**. |
 | `positions_sec` | `int[]` | One per item: `-1` = never opened (also in `positions_ms`); equal to the item's duration = watched to the end; otherwise the last position. Empty when the request was refused. |
 | `end_by` | `String` | `completion` — the playlist played to its end; `user` — the viewer left; `cancelled` — closed before anything played; `error` — see below; `interval` — nothing ended, a report every `report_interval_sec` while something plays (section 8). A caller that does not ask for those never gets it. |
-| `error_message` | `String` | Only with `error`. |
+| `error_message` | `String` | With `error`, and with `user` when playback failed after something played. |
 | `history` | `Bundle[]` | The session journal, section 7.4. Empty when the request was refused. |
 | `audio_language` | `String` | The audio track playing, its language as the media states it: `ru`, `rus`, `en-US` … — normalise before comparing (section 5.5). `null` when the track names none — also for a track tagged `und` that the player matched by its name. |
 | `audio_label` | `String` | Its name; `null` when it has none (a packager's positional name like `rus0` counts as none). |
@@ -610,10 +610,13 @@ together.
 
 - **The request was refused** (section 6.3): `uri` is `null`, `index` is `-1`, `positions_sec` and
   `history` are empty, `error_message` is one of the English messages of section 6.3.
-- **Playback failed** (a stream that cannot be opened or decoded): `index`, `uri`, `positions_sec` and
-  `history` are real; `error_message` is the sentence the viewer was shown, in the viewer's language —
-  not for parsing. The error clears as soon as something plays again (the viewer retries or moves to
-  another item): the next report then has `user` or `completion`.
+- **Playback failed before anything played** (a stream that cannot be opened or decoded): `index`,
+  `uri`, `positions_sec` and `history` are real; `error_message` is the sentence the viewer was shown,
+  in the viewer's language — not for parsing.
+
+Once something has played, a failure (a link that expired mid-film) ends as `user`, with
+`error_message` beside it: the positions are where playback stopped, so a caller that keeps them
+only on the usual ends still keeps them. The message clears as soon as something plays again.
 
 ### 7.3 `audio_chosen_by` / `subtitle_chosen_by`
 

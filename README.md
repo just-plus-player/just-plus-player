@@ -15,6 +15,9 @@
   <a href="https://github.com/androidx/media/releases/tag/1.11.1"><img src="https://img.shields.io/badge/Media3-1.11.1-007ec6?cacheSeconds=3600" alt="Media3 1.11.1"></a>
 </p>
 
+> [!NOTE]
+> Just+ Player is in maintenance mode. Bugs are still fixed as time allows, critical ones first; new features are not planned for now. Bug reports are welcome in [Issues](https://github.com/just-plus-player/just-plus-player/issues).
+
 <img src="fastlane/metadata/android/en-US/images/readmeScreenshots/player.jpg" width="100%" alt="The player on a phone held sideways: the series logo, season and episode in the header, the time bar and the control row below">
 
 A fork of [Just (Video) Player](https://github.com/moneytoo/Player) by Marcel Dopita that keeps what makes it good: no ads, no tracking, very few permissions, and ExoPlayer's `ffmpeg` extension for AC3, E-AC-3, DTS, DTS-HD and TrueHD. On top of that it opens on a file browser with network folders, has a reworked player, and adds the features below.

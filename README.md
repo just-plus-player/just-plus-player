@@ -62,7 +62,7 @@ Installed this way, the app checks for updates itself, shows what changed and in
 
  * A header with the title's logo or poster, season and episode, and a details line (resolution · codec · fps · audio), next to the clock and the time playback will end
  * A loading screen built from the title's backdrop and logo when the launching app sends them
- * Tap anywhere on the time bar to seek there; hold the picture to speed up
+ * Tap anywhere on the time bar to seek there; hold the picture, or OK on a remote, to speed up; a hold in the center can lock the screen instead
  * Ten scaling modes, volume up to 200 %, and volume and brightness gestures
  * ⋮ **More**: speed, sound, ambient light around the picture, picture adjustments, equalizer, skips, sleep timer, repeat, online subtitles, watch together, settings. On a TV, Back from a panel opened from More goes back to More
 
